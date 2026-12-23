@@ -114,7 +114,7 @@ class Money {
         let decimal_part = ((match[4] || '0') + "000").slice(0, 3);
         let result = BigInt(int_part + decimal_part.slice(0, 2));
         if (decimal_part.charCodeAt(2) >= 53)
-            result += 1n;
+            result += sign === '-' ? -1n : 1n;
         return this._constructor(result);
     }
     static from_str_or_error(value) {
